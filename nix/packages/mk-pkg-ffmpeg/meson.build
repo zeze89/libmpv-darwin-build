@@ -231,6 +231,8 @@ video_default_options = [
     '--enable-decoder=dvbsub',
     '--enable-decoder=dvdsub',
     '--enable-decoder=pgssub',
+    # Kapali altyazi CEA-608 (codec cc_dec, configure adi ccaption); Nightmare TV 2.3.7.
+    '--enable-decoder=ccaption',
     '--enable-decoder=srt',
     '--enable-decoder=stl',
     '--enable-decoder=subrip',
@@ -346,6 +348,12 @@ video_default_options = [
     '--enable-filter=atadenoise',
     '--enable-filter=unsharp',
     '--enable-filter=gradfun',
+    # Nightmare TV 2.3.7 (mac-v5): kopya kareli 24p (decimate), gomulu tarak (select),
+    # 3:2 alan eslestirme (fieldmatch), blok temizligi (deblock); hepsi LGPL, Windows win-v6 ile ayni.
+    '--enable-filter=decimate',
+    '--enable-filter=select',
+    '--enable-filter=fieldmatch',
+    '--enable-filter=deblock',
 
     # --- Nightmare TV: muxers (2026-09-21) ---
     #
