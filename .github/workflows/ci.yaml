@@ -45,13 +45,14 @@ jobs:
           missing=""
           for x in yadif bwdif scale format null copy setpts \
                    atadenoise unsharp gradfun \
-                   aformat aresample anull asetpts dynaudnorm loudnorm; do
+                   aformat aresample anull asetpts dynaudnorm loudnorm \
+                   decimate select fieldmatch deblock fps idet dialoguenhance; do
             grep -q -- "--enable-filter=$x'" "$f" || missing="$missing filter:$x"
           done
           for x in spdif mpegts matroska; do
             grep -q -- "--enable-muxer=$x'" "$f" || missing="$missing muxer:$x"
           done
-          for x in truehd mlp cc_dec vc1; do
+          for x in truehd mlp cc_dec vc1 ccaption pgssub; do
             grep -q -- "--enable-decoder=$x'" "$f" || missing="$missing decoder:$x"
           done
           for x in rtp sdp; do
