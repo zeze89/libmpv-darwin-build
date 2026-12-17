@@ -15,7 +15,7 @@ jobs:
   ci:
     name: ci
     # https://github.com/actions/runner-images/blob/main/images/macos/macos-15-arm64-Readme.md
-    runs-on: macos-14
+    runs-on: macos-15
     permissions:
       contents: write
     steps:
